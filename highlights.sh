@@ -104,6 +104,9 @@ done < "$INPUT_FILE"
 
 ls highlight_*.mp4 | sort -V | sed "s/^/file '/; s/\$/'/" > file_list.txt
 ffmpeg -f concat -safe 0 -i file_list.txt -c copy -fflags +genpts "$3_$4_$5_highlights.mp4"
+rm file_list.txt
+
+
 #rm file_list.txt
 
 
